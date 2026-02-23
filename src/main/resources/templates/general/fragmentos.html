@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <!-- ================= FRAGMENTO HEAD ================= -->
+    <head th:fragment="head">
+        <meta charset="UTF-8"/>
+        <title>Practica Programada I</title>
+
+        <!-- Favicons -->
+        <link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png"/>
+        <link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png"/>
+        <link rel="icon" type="image/png" sizes="96x96" href="/fav/favicon-96x96.png"/>
+        <link rel="icon" type="image/png" sizes="256x256" href="/fav/favicon-256x256.png"/>
+
+        <!-- Bootstrap CSS -->
+        <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+
+        <!-- Font Awesome 7 (CORRECTO) -->
+        <link th:href="@{/webjars/font-awesome/css/all.min.css}" rel="stylesheet"/>
+
+        <script th:src="@{/js/rutinas.js}"></script>
+
+        <!-- jQuery -->
+        <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+
+        <!-- Popper -->
+        <script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+
+        <!-- Bootstrap JS -->
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+    </head>
+    <body>
+        <!-- ================= FRAGMENTO HEADER ================= -->
+        <header th:fragment="header" class="header">
+            <nav class="navbar navbar-expand-sm navbar-dark bg-dark p-0">
+                <div class="container">
+
+                    <a th:href="@{/}" class="navbar-brand">
+                        [[#{aplicacion.titulo}]]
+                    </a>
+
+                    <!-- Fecha y hora visible siempre -->
+                    <div class="d-none d-sm-block ms-3">
+                        <span id="headerDatetime" class="text-white"></span>
+                    </div>
+
+                    <button class="navbar-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#navbarCollapse"
+                            aria-controls="navbarCollapse"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                        <div class="ms-auto">
+                            <div class="btn-group" role="group">
+                                <a th:href="@{/(lang=es)}" class="btn btn-sm btn-outline-light" title="Español">
+                                    <i class="fas fa-globe"></i> ES
+                                </a>
+                                <a th:href="@{/(lang=en)}" class="btn btn-sm btn-outline-light" title="English">
+                                    <i class="fas fa-globe"></i> EN
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <section id="main-header" class="py-2 bg-success text-white">
+                <div class="container">
+                    <h1>
+                        <i class="fas fa-cog"></i>
+                        [[#{plantilla.suTienda}]]
+                    </h1>
+                </div>
+            </section>
+
+            <script>
+                (function(){
+                    function updateHeaderDatetime(){
+                        const now = new Date();
+                        const dd = String(now.getDate()).padStart(2,'0');
+                        const mm = String(now.getMonth()+1).padStart(2,'0');
+                        const yyyy = now.getFullYear();
+                        const hh = String(now.getHours()).padStart(2,'0');
+                        const min = String(now.getMinutes()).padStart(2,'0');
+                        const text = dd + '/' + mm + '/' + yyyy + ' ' + hh + ':' + min;
+                        const el = document.getElementById('headerDatetime');
+                        if(el) el.textContent = text;
+                    }
+                    updateHeaderDatetime();
+                    const now = new Date();
+                    const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
+                    setTimeout(function(){
+                        updateHeaderDatetime();
+                        setInterval(updateHeaderDatetime, 60*1000);
+                    }, msToNextMinute);
+                })();
+            </script>
+
+        </header>
+
+        <!-- ================= FRAGMENTO FOOTER ================= -->
+        <footer th:fragment="footer" class="p-2 mt-5 bg-info text-white">
+            <p class="lead text-center">
+                [[#{plantilla.derechos}]] &copy;
+            </p>
+        </footer>
+        <section th:fragment="mostrarToast">
+            <div aria-live="polite" aria-atomic="true"
+                 class="position-fixed top-50 start-50 translate-middle" style="z-index: 1080;">
+
+                <div th:if="${error}" class="toast show"
+                     role="alert"
+                     aria-live="assertive"
+                     aria-atomic="true"
+                     data-bs-autohide="true">
+
+                    <div class="toast-header text-white bg-danger">
+                        <i class="fa-solid fa-bomb"></i>
+                        <strong class="me-auto">[[#{error}]]</strong>
+                    </div>
+
+                    <div class="toast-body">
+                        <p>[[${error}]]</p>
+
+                        <div class="mt-2 pt-2 border-top text-center">
+                            <button type="button"
+                                    class="btn btn-secondary btn-sm"
+                                    data-bs-dismiss="toast">
+                                [[#{accion.cerrar}]]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${todoOk}" class="toast show"
+                     role="status"
+                     aria-live="polite"
+                     aria-atomic="true"
+                     data-bs-autohide="true">
+
+                    <div class="toast-header text-white bg-success">
+                        <i class="fa-solid fa-square-check"></i>
+                        <strong class="me-auto">[[#{atencion}]]</strong>
+                    </div>
+
+                    <div class="toast-body">
+                        <p>[[${todoOk}]]</p>
+
+                        <div class="mt-2 pt-2 border-top text-center">
+                            <button type="button"
+                                    class="btn btn-secondary btn-sm"
+                                    data-bs-dismiss="toast">
+                                [[#{accion.cerrar}]]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Modal para confirmar eliminación -->
+        <div th:fragment="modalEliminar" class="modal fade" id="modalEliminar" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">
+                            <i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>¿Está seguro que desea eliminar este registro?</p>
+                        <p class="text-muted small">Esta acción no se puede deshacer.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-danger" id="btnConfirmarEliminar">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Script para manejo de modal eliminar -->
+        <script th:inline="javascript">
+            document.addEventListener('DOMContentLoaded', function() {
+                let urlEliminar = null;
+                
+                window.confirmarEliminar = function(url) {
+                    urlEliminar = url;
+                    const modal = new bootstrap.Modal(document.getElementById('modalEliminar'));
+                    modal.show();
+                };
+                
+                document.getElementById('btnConfirmarEliminar').addEventListener('click', function() {
+                    if (urlEliminar) {
+                        window.location.href = urlEliminar;
+                    }
+                });
+            });
+        </script>
+
+    </body>
+</html>

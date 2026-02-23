@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/general/fragmentos :: head"></head>
+<body>
+<div th:replace="/general/fragmentos :: header"></div>
+<div class="container mt-3">
+    <h2>Listado de Cursos</h2>
+    <a class="btn btn-primary mb-2" th:href="@{/curso/nuevo}">Nuevo Curso</a>
+    <div class="row">
+        <div th:each="c : ${cursos}" class="col-md-4 mb-3">
+            <div class="card">
+                <img th:if="${c.imagen}" th:src="${c.imagen}" class="card-img-top" style="height:200px;object-fit:cover;" />
+                <img th:unless="${c.imagen}" src="/images/placeholder.svg" class="card-img-top" style="height:200px;object-fit:cover;" />
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${c.nombre}"></h5>
+                    <p class="card-text" th:text="${c.descripcion}"></p>
+                    <p><small th:text="'Créditos: ' + ${c.creditos}"></small></p>
+                    <a th:href="@{'/curso/editar/' + ${c.idCurso}}" class="btn btn-sm btn-secondary">Editar</a>
+                    <a href="javascript:confirmarEliminar('/curso/eliminar/[[${c.idCurso}]]')" class="btn btn-sm btn-danger">Eliminar</a>
+                    <a th:href="@{'/curso/estudiantes/' + ${c.idCurso}}" class="btn btn-sm btn-info">Ver Estudiantes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <table class="table table-striped d-none">
+        <thead>
+        <tr><th>Nombre</th><th>Créditos</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${cursos}">
+            <td th:text="${c.nombre}"></td>
+            <td th:text="${c.creditos}"></td>
+            <td>
+                <a th:href="@{'/curso/editar/' + ${c.idCurso}}" class="btn btn-sm btn-secondary me-1">Editar</a>
+                <a th:href="@{'/curso/eliminar/' + ${c.idCurso}}" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div th:replace="/general/fragmentos :: footer"></div>
+</body>
+</html>

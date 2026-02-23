@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/general/fragmentos :: head"></head>
+<body>
+<div th:replace="/general/fragmentos :: header"></div>
+<div class="container mt-3">
+    <h2 th:text="'Estudiantes de ' + ${curso.nombre}"></h2>
+    <a th:href="@{/curso/listado}" class="btn btn-secondary mb-2">Volver a Cursos</a>
+    <a th:href="@{/estudiante/nuevo}" class="btn btn-primary mb-2">Nuevo Estudiante</a>
+    
+    <div th:if="${estudiantes.isEmpty()}" class="alert alert-info">
+        No hay estudiantes matriculados en este curso.
+    </div>
+    
+    <table th:unless="${estudiantes.isEmpty()}" class="table table-striped">
+        <thead>
+        <tr><th>Nombre</th><th>Correo</th><th>Edad</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${estudiantes}">
+            <td th:text="${e.nombre}"></td>
+            <td th:text="${e.correo}"></td>
+            <td th:text="${e.edad}"></td>
+            <td>
+                <a th:href="@{'/estudiante/editar/' + ${e.idEstudiante}}" class="btn btn-sm btn-secondary">Editar</a>
+                <a href="javascript:confirmarEliminar('/estudiante/eliminar/[[${e.idEstudiante}]]')" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div th:replace="/general/fragmentos :: footer"></div>
+</body>
+</html>

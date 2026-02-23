@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/general/fragmentos :: head"></head>
+<body>
+<div th:replace="/general/fragmentos :: header"></div>
+<div class="container mt-3">
+    <h2 th:text="${estudiante.idEstudiante} != null ? 'Editar Estudiante' : 'Nuevo Estudiante'"></h2>
+    <form th:action="@{/estudiante/guardar}" th:object="${estudiante}" method="post">
+        <input type="hidden" th:field="*{idEstudiante}" />
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" th:field="*{nombre}" th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''" />
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input class="form-control" th:field="*{correo}" th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid' : ''" />
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Edad</label>
+            <input type="number" class="form-control" th:field="*{edad}" th:classappend="${#fields.hasErrors('edad')} ? 'is-invalid' : ''" />
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('edad')}" th:errors="*{edad}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Curso</label>
+            <select name="cursoId" class="form-select">
+                <option value="">-- Seleccionar Curso --</option>
+                <option th:each="c : ${cursos}"
+                        th:value="${c.idCurso}"
+                        th:text="${c.nombre}"
+                        th:selected="${estudiante.curso != null and estudiante.curso.idCurso == c.idCurso}"></option>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a th:href="@{/estudiante/listado}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+<div th:replace="/general/fragmentos :: footer"></div>
+</body>
+</html>

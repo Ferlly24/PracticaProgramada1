@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/general/fragmentos :: head"></head>
+<body>
+<div th:replace="/general/fragmentos :: header"></div>
+<div class="container mt-3">
+    <h2 th:text="${curso.idCurso} != null ? 'Editar Curso' : 'Nuevo Curso'"></h2>
+    <form th:action="@{/curso/guardar}" th:object="${curso}" method="post" enctype="multipart/form-data">
+        <input type="hidden" th:field="*{idCurso}" />
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" th:field="*{nombre}" th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''" />
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" th:field="*{descripcion}" th:classappend="${#fields.hasErrors('descripcion')} ? 'is-invalid' : ''"></textarea>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Créditos</label>
+            <input type="number" class="form-control" th:field="*{creditos}" th:classappend="${#fields.hasErrors('creditos')} ? 'is-invalid' : ''" />
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('creditos')}" th:errors="*{creditos}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <input class="form-control" th:field="*{estado}" th:classappend="${#fields.hasErrors('estado')} ? 'is-invalid' : ''" />
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Imagen</label>
+            <div th:if="${curso.imagen}" class="mb-2">
+                <img th:src="${curso.imagen}" style="max-width:200px;max-height:200px;" />
+                <br/><small class="text-muted">Imagen actual. Carga una nueva para reemplazar.</small>
+            </div>
+            <input type="file" class="form-control" name="imagenFile" accept="image/*" />
+            <small class="form-text text-muted">PNG, JPG, GIF (máximo 5MB)</small>
+        </div>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a th:href="@{/curso/listado}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+<div th:replace="/general/fragmentos :: footer"></div>
+</body>
+</html>
